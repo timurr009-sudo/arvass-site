@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн тестирование | Современная система</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(252, 70, 107, 0.2), transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(120, 200, 255, 0.2), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #334155 100%);
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), #ec4899);
+        }
+
+        header h1 { 
+            font-size: 26px; 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header h1::before {
+            content: '📚';
+            font-size: 32px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        nav span {
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        nav button {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+        }
+
+        nav button:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .screen {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .screen.active { 
+            display: block; 
+        }
+
+        h2 { 
+            margin-bottom: 24px; 
+            color: var(--dark);
+            font-size: 32px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        h3 { 
+            margin: 20px 0 16px; 
+            color: var(--dark);
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 10px 0;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled { 
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        button.primary { 
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+
+        button.primary:hover { 
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        button.danger { 
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+        }
+
+        button.danger:hover { 
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .role-buttons { 
+            display: flex; 
+            gap: 20px; 
+            margin-top: 24px; 
+        }
+
+        .role-buttons button { 
+            flex: 1; 
+            padding: 32px 24px; 
+            font-size: 18px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-buttons button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .role-buttons button:hover::after {
+            left: 100%;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 32px;
+            overflow-x: auto;
+            gap: 8px;
+            padding-bottom: 2px;
+        }
+
+        .tab {
+            background: transparent;
+            color: var(--gray);
+            border-radius: 12px 12px 0 0;
+            border: none;
+            border-bottom: 3px solid transparent;
+            margin: 0;
+            white-space: nowrap;
+            padding: 12px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: none;
+        }
+
+        .tab::before {
+            display: none;
+        }
+
+        .tab:hover { 
+            background: rgba(99, 102, 241, 0.05); 
+            color: var(--primary);
+            transform: none;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+            font-weight: 600;
+        }
+
+        .tab-content { 
+            display: none; 
+            animation: fadeIn 0.4s;
+        }
+
+        .tab-content.active { 
+            display: block; 
+        }
+
+        .question-block {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 24px;
+            border-radius: 16px;
+            margin: 16px 0;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-block h4 {
+            color: var(--dark);
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .answer-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .answer-row input[type="text"] { 
+            flex: 1; 
+            margin: 0; 
+        }
+
+        .answer-row input[type="checkbox"] { 
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: var(--success);
+        }
+
+        .ticket-card, .result-card {
+            background: white;
+            padding: 20px 24px;
+            margin: 12px 0;
+            border-radius: 16px;
+            border-left: 5px solid var(--success);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ticket-card::before, .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .ticket-card:hover, .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .ticket-card:hover::before, .result-card:hover::before {
+            opacity: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+            vertical-align: middle;
+            box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+        }
+
+        .badge.exam { 
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 28px;
+            margin: 20px 0;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .quiz-question:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.15);
+        }
+
+        .quiz-question h4 {
+            color: var(--dark);
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quiz-question label {
+            display: block;
+            padding: 14px 18px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .quiz-question label:hover { 
+            background: #f1f5f9;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .quiz-question input[type="checkbox"] { 
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            vertical-align: middle;
+            accent-color: var(--primary);
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 32px auto;
+            font-size: 42px;
+            font-weight: 800;
+            box-shadow: 
+                0 10px 30px rgba(99, 102, 241, 0.4),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 30%;
+            height: 30%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+            border-radius: 50%;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray);
+        }
+
+        .empty-state::before {
+            content: '📭';
+            display: block;
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Индикатор сохранения */
+        .save-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .save-indicator.show {
+            transform: translateX(0);
+        }
+
+        /* Статистика */
+        .stats-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 150px;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 16px 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Confetti анимация */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            position: absolute;
+            animation: fall linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 16px;
+            }
+
+            .screen {
+                padding: 24px;
+            }
+
+            .role-buttons { 
+                flex-direction: column; 
+                gap: 12px;
+            }
+
+            .role-buttons button {
+                padding: 24px 20px;
+            }
+
+            header { 
+                flex-direction: column; 
+                text-align: center; 
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            .ticket-card, .result-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Scrollbar стилизация */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="save-indicator" id="saveIndicator">✅ Данные сохранены!</div>
+    
+    <div class="container">
+        <header>
+            <h1>Система онлайн-тестирования</h1>
+            <nav id="nav"></nav>
+        </header>
+
+        <!-- Экран входа -->
+        <section id="loginScreen" class="screen active">
+            <h2>Вход в систему</h2>
+            <input type="text" id="userName" placeholder="Введите ваше имя" autocomplete="off">
+            <div class="role-buttons">
+                <button onclick="login('teacher')">👨‍🏫<br>Войти как Педагог</button>
+                <button onclick="login('student')">🎓<br>Войти как Ученик</button>
+            </div>
+        </section>
+
+        <!-- Панель педагога -->
+        <section id="teacherPanel" class="screen">
+            <h2>Панель педагога</h2>
+            
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="label">Создано билетов</div>
+                    <div class="value" id="ticketsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Всего вопросов</div>
+                    <div class="value" id="questionsCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Пройдено тестов</div>
+                    <div class="value" id="resultsCount">0</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(event, 'createTicket')">✨ Создать билет</button>
+                <button class="tab" onclick="switchTab(event, 'ticketsList')">📋 Список билетов</button>
+                <button class="tab" onclick="switchTab(event, 'results')">📊 Результаты учеников</button>
+            </div>
+
+            <!-- Создание билета -->
+            <div id="createTicket" class="tab-content active">
+                <h3>Новый билет</h3>
+                <input type="text" id="ticketName" placeholder="Название билета (например: Билет №1 — Математика)">
+                <select id="ticketType">
+                    <option value="test">📝 Тестирование (тренировка)</option>
+                    <option value="exam">🎯 Экзамен</option>
+                </select>
+                
+                <div id="questionsContainer"></div>
+                <button onclick="addQuestion()">➕ Добавить вопрос</button>
+                <button class="primary" onclick="saveTicket()">💾 Сохранить билет</button>
+            </div>
+
+            <!-- Список билетов -->
+            <div id="ticketsList" class="tab-content">
+                <h3>Созданные билеты</h3>
+                <div id="ticketsView"></div>
+            </div>
+
+            <!-- Результаты -->
+            <div id="results" class="tab-content">
+                <h3>Результаты учеников</h3>
+                <div id="resultsView"></div>
+            </div>
+        </section>
+
+        <!-- Панель ученика -->
+        <section id="studentPanel" class="screen">
+            <h2>Панель ученика</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(event, 'availableTests')">📚 Доступные тесты</button>
+                <button class="tab" onclick="switchTab(event, 'availableExams')">🎯 Экзамены</button>
+                <button class="tab" onclick="switchTab(event, 'myResults')">🏆 Мои результаты</button>
+            </div>
+
+            <div id="availableTests" class="tab-content active">
+                <h3>Тренировочные тесты</h3>
+                <div id="testsView"></div>
+            </div>
+
+            <div id="availableExams" class="tab-content">
+                <h3>Экзамены</h3>
+                <div id="examsView"></div>
+            </div>
+
+            <div id="myResults" class="tab-content">
+                <h3>Мои результаты</h3>
+                <div id="myResultsView"></div>
+            </div>
+        </section>
+
+        <!-- Прохождение теста -->
+        <section id="quizScreen" class="screen">
+            <h2 id="quizTitle"></h2>
+            <div id="quizContent"></div>
+            <button class="primary" onclick="submitQuiz()">✅ Завершить тестирование</button>
+        </section>
+
+        <!-- Результат -->
+        <section id="resultScreen" class="screen">
+            <h2>🎉 Результат тестирования</h2>
+            <div id="resultContent"></div>
+            <button onclick="goBack()">⬅ Вернуться</button>
+        </section>
+    </div>
+
+    <script>
+        // === ХРАНИЛИЩЕ ДАННЫХ ===
+        let currentUser = null;
+        let currentTicket = null;
+
+        // Функция сохранения с визуальным индикатором
+        function saveToStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                showSaveIndicator();
+                return true;
+            } catch (e) {
+                console.error('Ошибка сохранения:', e);
+                alert('⚠️ Ошибка сохранения данных. Возможно, хранилище заполнено.');
+                return false;
+            }
+        }
+
+        function getData(key, def = []) {
+            try {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : def;
+            } catch (e) {
+                console.error('Ошибка чтения данных:', e);
+                return def;
+            }
+        }
+
+        function setData(key, value) {
+            saveToStorage(key, value);
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // === АВТОРИЗАЦИЯ ===
+        function login(role) {
+            const nameInput = document.getElementById('userName');
+            const name = nameInput.value.trim();
+            
+            if (!name) { 
+                alert('⚠️ Пожалуйста, введите ваше имя!'); 
+                nameInput.focus();
+                nameInput.style.borderColor = '#ef4444';
+                setTimeout(() => nameInput.style.borderColor = '', 2000);
+                return; 
+            }
+            
+            currentUser = { name, role };
+            
+            document.getElementById('nav').innerHTML = 
+                `<span>👤 ${name} (${role === 'teacher' ? 'Педагог' : 'Ученик'})</span>
+                 <button onclick="logout()">Выйти</button>`;
+
+            if (role === 'teacher') {
+                showScreen('teacherPanel');
+                renderTickets();
+                renderResults();
+                updateStats();
+            } else {
+                showScreen('studentPanel');
+                renderStudentTests();
+            }
+        }
+
+        function logout() {
+            if (!confirm('Вы уверены, что хотите выйти?')) return;
+            currentUser = null;
+            currentTicket = null;
+            document.getElementById('nav').innerHTML = '';
+            document.getElementById('userName').value = '';
+            showScreen('loginScreen');
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(e, tabId) {
+            const parent = e.target.closest('.screen');
+            parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            e.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // === СОЗДАНИЕ БИЛЕТА (ПЕДАГОГ) ===
+        let questionCount = 0;
+
+        function addQuestion() {
+            questionCount++;
+            const container = document.getElementById('questionsContainer');
+            const div = document.createElement('div');
+            div.className = 'question-block';
+            div.dataset.qid = questionCount;
+            div.innerHTML = `
+                <h4>Вопрос ${questionCount}</h4>
+                <input type="text" placeholder="Введите текст вопроса" class="q-text">
+                <div class="answers">
+                    ${[1,2,3,4].map(i => `
+                        <div class="answer-row">
+                            <input type="checkbox" class="a-correct" title="Отметьте как правильный ответ">
+                            <input type="text" placeholder="Вариант ответа ${i}" class="a-text">
+                        </div>
+                    `).join('')}
+                </div>
+                <small style="color: #64748b; display: block; margin: 12px 0 8px;">
+                    ✅ Отметьте галочкой правильный(е) ответ(ы)
+                </small>
+                <button class="danger" style="margin-top: 8px;" onclick="removeQuestion(this)">
+                    🗑 Удалить вопрос
+                </button>
+            `;
+            container.appendChild(div);
+            div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function removeQuestion(btn) {
+            if (confirm('Удалить этот вопрос?')) {
+                btn.closest('.question-block').remove();
+            }
+        }
+
+        function saveTicket() {
+            const name = document.getElementById('ticketName').value.trim();
+            const type = document.getElementById('ticketType').value;
+            
+            if (!name) { 
+                alert('⚠️ Введите название билета!'); 
+                return; 
+            }
+
+            const questions = [];
+            const blocks = document.querySelectorAll('.question-block');
+            
+            if (blocks.length === 0) { 
+                alert('⚠️ Добавьте хотя бы один вопрос!'); 
+                return; 
+            }
+
+            blocks.forEach(block => {
+                const qText = block.querySelector('.q-text').value.trim();
+                if (!qText) return;
+                
+                const answers = [];
+                block.querySelectorAll('.answer-row').forEach(row => {
+                    const text = row.querySelector('.a-text').value.trim();
+                    const correct = row.querySelector('.a-correct').checked;
+                    if (text) answers.push({ text, correct });
+                });
+
+                if (answers.length > 0 && answers.some(a => a.correct)) {
+                    questions.push({ text: qText, answers });
+                }
+            });
+
+            if (questions.length === 0) { 
+                alert('⚠️ Ошибка: В каждом вопросе должен быть текст и хотя бы один правильный ответ!'); 
+                return; 
+            }
+
+            const tickets = getData('tickets');
+            const newTicket = {
+                id: Date.now(),
+                name, 
+                type, 
+                questions,
+                author: currentUser.name,
+                created: new Date().toLocaleString('ru-RU')
+            };
+            
+            tickets.push(newTicket);
+            
+            if (setData('tickets', tickets)) {
+                alert('✅ Билет успешно сохранён!');
+                document.getElementById('ticketName').value = '';
+                document.getElementById('questionsContainer').innerHTML = '';
+                questionCount = 0;
+                renderTickets();
+                updateStats();
+            }
+        }
+
+        function updateStats() {
+            const tickets = getData('tickets');
+            const results = getData('results');
+            
+            document.getElementById('ticketsCount').textContent = tickets.length;
+            document.getElementById('questionsCount').textContent = tickets.reduce((sum, t) => sum + t.questions.length, 0);
+            document.getElementById('resultsCount').textContent = results.length;
+        }
+
+        function renderTickets() {
+            const tickets = getData('tickets');
+            const view = document.getElementById('ticketsView');
+            
+            if (!tickets.length) { 
+                view.innerHTML = '<div class="empty-state">Нет созданных билетов.<br>Создайте первый билет!</div>'; 
+                return; 
+            }
+            
+            view.innerHTML = tickets.map(t => `
+                <div class="ticket-card">
+                    <div>
+                        <strong style="font-size: 18px;">${t.name}</strong>
+                        <span class="badge ${t.type === 'exam' ? 'exam' : ''}">
+                            ${t.type === 'exam' ? '🎯 Экзамен' : '📝 Тест'}
+                        </span>
+                        <br>
+                        <small style="color: #64748b; margin-top: 8px; display: inline-block;">
+                            📊 Вопросов: ${t.questions.length} • 📅 ${t.created}
+                        </small>
+                    </div>
+                    <button class="danger" onclick="deleteTicket(${t.id})">🗑 Удалить</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteTicket(id) {
+            if (!confirm('⚠️ Вы уверены, что хотите удалить этот билет? Это действие нельзя отменить.')) return;
+            
+            const tickets = getData('tickets').filter(t => t.id !== id);
+            if (setData('tickets', tickets)) {
+                renderTickets();
+                updateStats();
+            }
+        }
+
+        function renderResults() {
+            const results = getData('results');
+            const view = document.getElementById('resultsView');
+            
+            if (!results.length) { 
+                view.innerHTML = '<div class="empty-state">Пока нет результатов.<br>Ученики еще не проходили тесты.</div>'; 
+                return; 
+            }
+            
+            const sortedResults = [...results].reverse();
+            
+            view.innerHTML = sortedResults.map(r => `
+                <div class="result-card">
+                    <div>
+                        <strong style="font-size: 18px;">${r.student}</strong>
+                        <span class="badge ${r.type === 'exam' ? 'exam' : ''}">
+                            ${r.type === 'exam' ? '🎯 Экзамен' : '📝 Тест'}
+                        </span>
+                        <br>
+                        <small style="color: #64748b; margin-top: 8px; display: inline-block;">
+                            📋 ${r.ticketName}<br>📅 ${r.date}
+                        </small>
+                    </div>
+                    <div style="text-align: right;">
+                        <strong style="font-size: 24px; color: var(--primary);">
+                            ${r.score}/${r.total}
+                        </strong>
+                        <br>
+                        <small style="color: #64748b;">${r.percent}%</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // === ПАНЕЛЬ УЧЕНИКА ===
+        function renderStudentTests() {
+            const tickets = getData('tickets');
+            const tests = tickets.filter(t => t.type === 'test');
+            const exams = tickets.filter(t => t.type === 'exam');
+
+            // Рендер тестов
+            document.getElementById('testsView').innerHTML = tests.length ? tests.map(t => `
+                <div class="ticket-card">
+                    <div>
+                        <strong style="font-size: 18px;">${t.name}</strong>
+                        <br>
+                        <small style="color: #64748b; margin-top: 8px; display: inline-block;">
+                            📊 Вопросов: ${t.questions.length}
+                        </small>
+                    </div>
+                    <button class="primary" onclick="startQuiz(${t.id})">▶ Пройти тест</button>
+                </div>
+            `).join('') : '<div class="empty-state">Нет доступных тренировочных тестов.</div>';
+
+            // Рендер экзаменов
+            document.getElementById('examsView').innerHTML = exams.length ? exams.map(t => {
+                const passed = hasPassedTest();
+                return `
+                <div class="ticket-card" style="${!passed ? 'opacity: 0.6;' : ''}">
+                    <div>
+                        <strong style="font-size: 18px;">${t.name}</strong>
+                        <br>
+                        <small style="color: #64748b; margin-top: 8px; display: inline-block;">
+                            📊 Вопросов: ${t.questions.length}
+                        </small>
+                        ${!passed ? '<br><small style="color: #ef4444; font-weight: 600; margin-top: 8px; display: inline-block;">⚠️ Сначала пройдите тренировочный тест на 50%+</small>' : ''}
+                    </div>
+                    <button class="primary" onclick="startQuiz(${t.id})" ${!passed ? 'disabled' : ''}>
+                        ${passed ? '▶ Сдать экзамен' : '🔒 Недоступно'}
+                    </button>
+                </div>
+                `;
+            }).join('') : '<div class="empty-state">Нет доступных экзаменов.</div>';
+
+            // Мои результаты
+            const myResults = getData('results').filter(r => r.student === currentUser.name).reverse();
+            document.getElementById('myResultsView').innerHTML = myResults.length ? myResults.map(r => `
+                <div class="result-card">
+                    <div>
+                        <strong style="font-size: 16px;">📋 ${r.ticketName}</strong>
+                        <span class="badge ${r.type === 'exam' ? 'exam' : ''}">
+                            ${r.type === 'exam' ? '🎯 Экзамен' : '📝 Тест'}
+                        </span>
+                        <br>
+                        <small style="color: #64748b; margin-top: 8px; display: inline-block;">
+                            📅 ${r.date}
+                        </small>
+                    </div>
+                    <div style="text-align: right;">
+                        <strong style="font-size: 20px; color: var(--primary);">
+                            ${r.score}/${r.total}
+                        </strong>
+                        <br>
+                        <small>${r.percent}%</small>
+                    </div>
+                </div>
+            `).join('') : '<div class="empty-state">Вы еще не проходили тесты.<br>Начните с тренировочных тестов!</div>';
+        }
+
+        function hasPassedTest() {
+            return getData('results').some(r => 
+                r.student === currentUser.name && 
+                r.type === 'test' && 
+                r.percent >= 50
+            );
+        }
+
+        // === ПРОХОЖДЕНИЕ ТЕСТА ===
+        function startQuiz(ticketId) {
+            const ticket = getData('tickets').find(t => t.id === ticketId);
+            if (!ticket) {
+                alert('⚠️ Билет не найден!');
+                return;
+            }
+            
+            currentTicket = ticket;
+            document.getElementById('quizTitle').textContent = ticket.name;
+            
+            document.getElementById('quizContent').innerHTML = ticket.questions.map((q, qi) => `
+                <div class="quiz-question">
+                    <h4>${qi + 1}. ${q.text}</h4>
+                    ${q.answers.map((a, ai) => `
+                        <label>
+                            <input type="checkbox" name="q${qi}" value="${ai}"> 
+                            ${a.text}
+                        </label>
+                    `).join('')}
+                </div>
+            `).join('');
+            
+            showScreen('quizScreen');
+        }
+
+        function submitQuiz() {
+            if (!currentTicket) return;
+            
+            if (!confirm('✅ Завершить тестирование? После этого изменить ответы будет нельзя.')) return;
+
+            let score = 0;
+            const total = currentTicket.questions.length;
+
+            currentTicket.questions.forEach((q, qi) => {
+                const checked = Array.from(document.querySelectorAll(`input[name="q${qi}"]:checked`))
+                    .map(el => parseInt(el.value));
+                
+                const correctIndices = q.answers
+                    .map((a, i) => a.correct ? i : -1)
+                    .filter(i => i !== -1);
+                
+                const isCorrect = checked.length === correctIndices.length && 
+                                  checked.every(val => correctIndices.includes(val));
+                
+                if (isCorrect) score++;
+            });
+
+            const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+            
+            let grade = '❌ Неудовлетворительно';
+            let gradeColor = '#ef4444';
+            if (percent >= 90) { 
+                grade = '🌟 Отлично!'; 
+                gradeColor = '#10b981';
+                createConfetti();
+            }
+            else if (percent >= 75) { 
+                grade = '👍 Хорошо'; 
+                gradeColor = '#22c55e';
+            }
+            else if (percent >= 50) { 
+                grade = '✅ Удовлетворительно'; 
+                gradeColor = '#f59e0b';
+            }
+
+            const results = getData('results');
+            results.push({
+                student: currentUser.name,
+                ticketName: currentTicket.name,
+                type: currentTicket.type,
+                score, 
+                total, 
+                percent,
+                date: new Date().toLocaleString('ru-RU')
+            });
+            
+            if (setData('results', results)) {
+                document.getElementById('resultContent').innerHTML = `
+                    <div class="score-circle">
+                        <div>${percent}%</div>
+                        <div style="font-size: 16px; opacity: 0.9; margin-top: 8px;">${score} из ${total}</div>
+                    </div>
+                    <h3 style="text-align: center; color: ${gradeColor}; font-size: 28px; margin: 24px 0;">
+                        ${grade}
+                    </h3>
+                    <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 12px;">
+                        <p style="margin: 8px 0;"><strong>Билет:</strong> ${currentTicket.name}</p>
+                        <p style="margin: 8px 0;"><strong>Тип:</strong> ${currentTicket.type === 'exam' ? '🎯 Экзамен' : '📝 Тренировка'}</p>
+                        <p style="margin: 8px 0; color: #64748b; font-size: 14px;">
+                            Результат сохранён в системе
+                        </p>
+                    </div>
+                `;
+                
+                showScreen('resultScreen');
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        function goBack() {
+            currentTicket = null;
+            if (currentUser.role === 'teacher') {
+                showScreen('teacherPanel');
+                renderResults();
+                updateStats();
+            } else {
+                showScreen('studentPanel');
+                renderStudentTests();
+            }
+        }
+
+        // === АВТОСОХРАНЕНИЕ ПРИ ЗАКРЫТИИ ===
+        window.addEventListener('beforeunload', () => {
+            // Данные уже сохраняются при каждом изменении
+            console.log('Данные синхронизированы с localStorage');
+        });
+
+        // === ВОССТАНОВЛЕНИЕ СЕССИИ ===
+        window.addEventListener('load', () => {
+            // Проверяем наличие сохраненных данных
+            const tickets = getData('tickets');
+            const results = getData('results');
+            console.log(`📊 Загружено: ${tickets.length} билетов, ${results.length} результатов`);
+        });
+    </script>
+</body>
+</html>
